@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Wall & Eco-Arcade | EcoPulse</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">🌱 EcoPulse</a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="">Home</a></li>
+                <li><a href="calculator.html" class="">Carbon Calculator</a></li>
+                <li><a href="missions.html" class="active">Mission Wall</a></li>
+                <li><a href="dashboard.html" class="">Dashboard</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme-toggle-btn" class="icon-btn" title="Toggle Daylight / Eco-Night Theme" aria-label="Toggle theme">🌙</button>
+                <button id="open-profile-btn" class="profile-pill-btn">
+                    <span id="nav-profile-avatar">👤</span>
+                    <span id="nav-profile-name">Guest</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container page-padding">
+        <h1 class="section-title">Sustainability Mission Wall</h1>
+        <p class="section-subtitle">Yearly milestone ranks, printable mascot badges, independent Eco-Tree companion, and daily Taiwan-time arcade games</p>
+
+        <!-- Head-to-Head Friend Challenge Banner (Visible when opened via QR or Challenge URL) -->
+        <div id="friend-challenge-banner" class="challenge-banner hidden">
+            <div class="challenge-banner-header">
+                <span class="pill-tag tag-gold">⚔️ Live Head-to-Head Friend Challenge</span>
+                <button type="button" id="dismiss-challenge-btn" class="modal-close" aria-label="Dismiss">✕</button>
+            </div>
+            <div class="challenge-versus-grid">
+                <div class="challenger-box">
+                    <small>CHALLENGER</small>
+                    <h3 id="challenger-name-display">Kevin</h3>
+                    <span id="challenger-dept-display" class="dept-chip">IBPI Apartment</span>
+                    <div class="challenger-stats">
+                        <strong id="challenger-pts-display">0 pts</strong> · <span id="challenger-co2-display">0.0 kg CO₂e</span>
+                    </div>
+                </div>
+                <div class="vs-badge">VS</div>
+                <div class="challenger-box">
+                    <small>YOU</small>
+                    <h3 id="your-challenge-name">Guest</h3>
+                    <span id="your-challenge-dept" class="dept-chip">Campus</span>
+                    <div class="challenger-stats">
+                        <strong id="your-challenge-pts">0 pts</strong> · <span id="your-challenge-co2">0.0 kg CO₂e</span>
+                    </div>
+                </div>
+            </div>
+            <p id="challenge-verdict-msg" class="challenge-verdict"></p>
+        </div>
+
+        <!-- Eco-Points, Yearly Rank & Challenge Toolbar -->
+        <div class="mission-banner">
+            <div>
+                <span class="result-label">Yearly Eco-Points</span>
+                <div class="result-number"><span id="eco-points">0</span> <small>pts</small></div>
+            </div>
+            <div>
+                <span class="result-label">Logged Active Days</span>
+                <div class="result-number"><span id="active-days">0</span> <small>days</small></div>
+            </div>
+            <div class="rank-status-box">
+                <span class="result-label">Yearly Milestone Rank</span>
+                <div class="rank-pill-row">
+                    <span id="current-rank-badge" class="rank-badge-large">🌱 Beginner</span>
+                    <button type="button" id="open-rank-info-btn" class="info-circle-btn" title="View Yearly Ranks & Printable Mascot Rewards">ℹ️ Rank Info &amp; Rewards</button>
+                </div>
+                <div class="rank-mini-progress">
+                    <div class="rank-mini-bar"><div id="rank-mini-fill" class="rank-mini-fill"></div></div>
+                    <small id="rank-next-hint">0 / 1,000 pts to Bronze</small>
+                </div>
+            </div>
+            <div class="mission-banner-actions">
+                <button type="button" id="open-challenge-qr-btn" class="btn btn-primary">📲 Challenge a Friend (QR)</button>
+                <button type="button" id="open-mascot-reward-btn" class="btn btn-gold-outline">🏅 Mascot Badge PNG</button>
+            </div>
+        </div>
+
+        <!-- Independent Virtual Campus Eco-Tree Companion -->
+        <section class="eco-tree-section">
+            <div class="tree-companion-card">
+                <div class="tree-visual-col">
+                    <div id="eco-tree-stage-emoji" class="tree-avatar-circle">🌰</div>
+                    <span id="eco-tree-stage-badge" class="pill-tag tag-emerald">Stage 1 / 5 · Magic Acorn</span>
+                </div>
+                <div class="tree-details-col">
+                    <div class="tree-title-row">
+                        <h3>🌳 Virtual Campus Eco-Tree Companion <small class="independent-tag">(Independent Growth System)</small></h3>
+                        <span id="tree-xp-label" class="xp-counter">0 / 50 Tree XP</span>
+                    </div>
+                    <p class="tree-desc">Starts at <strong>0 XP</strong> for every profile and grows <strong>only</strong> from your daily Water &amp; Sun-Charge care (not affected by total Eco-Points). Reach new growth stages to earn up to <strong>+1,000 Eco-Points</strong>!</p>
+                    <div class="progress-bar-bg" style="margin: 12px 0;">
+                        <div id="tree-xp-fill" class="progress-bar-fill tree-fill"></div>
+                    </div>
+                    <div class="tree-care-actions">
+                        <button type="button" id="water-tree-btn" class="btn btn-cyan">💧 Daily Water (+20 Tree XP)</button>
+                        <button type="button" id="sun-tree-btn" class="btn btn-amber">☀️ Daily Sun-Charge (+30 Tree XP)</button>
+                        <span id="tree-reward-status" class="tree-reward-note">Next Stage Award: +150 Eco-Points at Tiny Sprout</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Daily Taiwan-Time Eco-Arcade (2 Playable Mini-Games) -->
+        <section class="arcade-section">
+            <div class="arcade-header-bar">
+                <div>
+                    <h2 style="color: var(--primary-dark); margin: 0;">🎮 Daily Campus Eco-Arcade</h2>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 2px;">Each mini-game is playable <strong>once per day</strong> based on real-time Taiwan Standard Time (UTC+8)</p>
+                </div>
+                <div class="taiwan-clock-pill">
+                    <span>🇹🇼 Taiwan Time: <strong id="tw-clock-display">--:--:--</strong></span>
+                    <span class="clock-sep">|</span>
+                    <span>Reset in <strong id="tw-countdown-display">--:--:--</strong></span>
+                </div>
+            </div>
+
+            <div class="arcade-grid">
+                <!-- Mini-Game 1: Campus Trash Sorter -->
+                <div class="info-card arcade-card border-violet">
+                    <div class="arcade-card-top">
+                        <span class="pill-tag tag-violet">Mini-Game #1 · 30s Blitz</span>
+                        <span id="trash-lock-badge" class="lock-badge open">🟢 Ready Today</span>
+                    </div>
+                    <h3>🗑️ Campus Trash Sorter</h3>
+                    <p class="arcade-sub">Sort 28 tricky Taiwan campus waste items into the right bin before time runs out!</p>
+
+                    <div id="trash-game-area" class="game-box">
+                        <div id="trash-start-view" class="game-center-view">
+                            <div class="game-big-icon">♻️🌱🗑️</div>
+                            <p>Personal Best: <strong id="trash-best-score">0</strong> pts · Combo multipliers up to <strong>3x</strong></p>
+                            <button type="button" id="start-trash-btn" class="btn btn-primary">▶ Start Daily Trash Sorter</button>
+                        </div>
+
+                        <div id="trash-play-view" class="hidden">
+                            <div class="game-hud">
+                                <span>⏱️ <strong id="trash-timer">30</strong>s</span>
+                                <span>🔥 Combo: <strong id="trash-combo">1x</strong></span>
+                                <span>⭐ Score: <strong id="trash-score">0</strong></span>
+                            </div>
+                            <div class="trash-item-card">
+                                <div id="trash-item-emoji" class="trash-emoji">🧋</div>
+                                <div id="trash-item-name" class="trash-name">Rinsed PET Boba Cup</div>
+                                <div id="trash-item-hint" class="trash-hint">Empty liquid &amp; tear off plastic sealing film</div>
+                            </div>
+                            <div class="trash-bins-row">
+                                <button type="button" class="bin-btn bin-recycle" data-bin="recycle">♻️ Recyclables</button>
+                                <button type="button" class="bin-btn bin-compost" data-bin="compost">🌱 Food Waste</button>
+                                <button type="button" class="bin-btn bin-general" data-bin="general">🗑️ General Trash</button>
+                            </div>
+                            <p id="trash-feedback" class="game-feedback">Tap the matching bin!</p>
+                        </div>
+
+                        <div id="trash-done-view" class="game-center-view hidden">
+                            <div class="game-big-icon">🏆</div>
+                            <h4 id="trash-result-title">Today's Sorting Complete!</h4>
+                            <p id="trash-result-summary">You earned +0 Eco-Points today.</p>
+                            <p class="lock-timer-note">Next round unlocks at 00:00 Taiwan Time (<span class="tw-countdown-sync">--:--:--</span>)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mini-Game 2: Carbon Higher / Lower Daily Duel -->
+                <div class="info-card arcade-card border-cyan">
+                    <div class="arcade-card-top">
+                        <span class="pill-tag tag-cyan">Mini-Game #2 · 5-Round Duel</span>
+                        <span id="hl-lock-badge" class="lock-badge open">🟢 Ready Today</span>
+                    </div>
+                    <h3>⚖️ Carbon Higher / Lower</h3>
+                    <p class="arcade-sub">Guess which campus habit or item has the <strong>HIGHER</strong> carbon footprint across 5 rounds!</p>
+
+                    <div id="hl-game-area" class="game-box">
+                        <div id="hl-start-view" class="game-center-view">
+                            <div class="game-big-icon">🥩 vs 🧋</div>
+                            <p>Earn <strong>+40 Eco-Points</strong> per right call + <strong>+100 pt</strong> Perfect 5/5 Bonus!</p>
+                            <button type="button" id="start-hl-btn" class="btn btn-cyan">▶ Start Daily Carbon Duel</button>
+                        </div>
+
+                        <div id="hl-play-view" class="hidden">
+                            <div class="game-hud">
+                                <span>🎯 Round <strong id="hl-round">1</strong> / 5</span>
+                                <span>✅ Correct: <strong id="hl-correct">0</strong></span>
+                                <span>⭐ Pts: <strong id="hl-score">0</strong></span>
+                            </div>
+                            <div class="hl-duel-cards">
+                                <div class="hl-item-card hl-known">
+                                    <span class="hl-tag">BENCHMARK</span>
+                                    <div id="hl-a-emoji" class="hl-emoji">🥩</div>
+                                    <strong id="hl-a-title">1 Red-Meat Bento</strong>
+                                    <small id="hl-a-sub">Beef/pork lunch box</small>
+                                    <div id="hl-a-co2" class="hl-co2-val">2.50 kg CO₂e</div>
+                                </div>
+                                <div class="hl-vs-pill">VS</div>
+                                <div class="hl-item-card hl-mystery">
+                                    <span class="hl-tag">YOUR CALL</span>
+                                    <div id="hl-b-emoji" class="hl-emoji">🧋</div>
+                                    <strong id="hl-b-title">15 Single-Use Boba Cups</strong>
+                                    <small id="hl-b-sub">2 weeks of takeout drinks</small>
+                                    <div id="hl-b-co2" class="hl-co2-val mystery">??? kg CO₂e</div>
+                                    <div id="hl-guess-btns" class="hl-guess-btns">
+                                        <button type="button" id="hl-higher-btn" class="btn-hl-up">⬆️ HIGHER</button>
+                                        <button type="button" id="hl-lower-btn" class="btn-hl-down">⬇️ LOWER</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <p id="hl-feedback" class="game-feedback">Does the right card emit HIGHER or LOWER CO₂e than the benchmark?</p>
+                        </div>
+
+                        <div id="hl-done-view" class="game-center-view hidden">
+                            <div class="game-big-icon">⚖️</div>
+                            <h4 id="hl-result-title">Today's Carbon Duel Complete!</h4>
+                            <p id="hl-result-summary">You scored 0/5 and earned +0 Eco-Points.</p>
+                            <p class="lock-timer-note">Next duel unlocks at 00:00 Taiwan Time (<span class="tw-countdown-sync">--:--:--</span>)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Weekly Campus Quests with Auto-Reset Countdown -->
+        <section class="quests-section">
+            <div class="arcade-header-bar" style="margin-top: 40px;">
+                <div>
+                    <h2 style="color: var(--primary-dark); margin: 0;">📋 Weekly Campus Quests</h2>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 2px;">Start undone each week — toggle completed missions manually to claim Eco-Points</p>
+                </div>
+                <div class="taiwan-clock-pill timer-amber">
+                    <span>🔄 Weekly Auto-Reset in: <strong id="weekly-reset-timer">--d --h --m --s</strong></span>
+                </div>
+            </div>
+
+            <div class="card-grid" id="quest-list" style="margin-top: 16px;">
+                <div class="info-card quest-card" data-quest="q-reusable" data-pts="150">
+                    <span class="quest-reward">+150 pts</span>
+                    <h3>🥤 Bring Your Own Cup 3x</h3>
+                    <p>Use a reusable tumbler at campus cafés or boba shops three times this week.</p>
+                    <button type="button" class="btn btn-outline quest-toggle-btn">Mark as Done (+150 pts)</button>
+                </div>
+                <div class="info-card quest-card" data-quest="q-veggie" data-pts="250">
+                    <span class="quest-reward">+250 pts</span>
+                    <h3>🥗 Plant-Powered Lunch Week</h3>
+                    <p>Choose vegetarian meals for at least 3 campus lunches this week.</p>
+                    <button type="button" class="btn btn-outline quest-toggle-btn">Mark as Done (+250 pts)</button>
+                </div>
+                <div class="info-card quest-card" data-quest="q-ubike" data-pts="200">
+                    <span class="quest-reward">+200 pts</span>
+                    <h3>🚲 Zero-Scooter Commute</h3>
+                    <p>Walk, take public transit, or ride UBike for all campus trips across 4 days.</p>
+                    <button type="button" class="btn btn-outline quest-toggle-btn">Mark as Done (+200 pts)</button>
+                </div>
+                <div class="info-card quest-card" data-quest="q-ac26" data-pts="200">
+                    <span class="quest-reward">+200 pts</span>
+                    <h3>❄️ 26°C + Fan Dorm Pact</h3>
+                    <p>Keep dorm or IBPI Apartment AC at 26°C or higher paired with a circulation fan all week.</p>
+                    <button type="button" class="btn btn-outline quest-toggle-btn">Mark as Done (+200 pts)</button>
+                </div>
+                <div class="info-card quest-card" data-quest="q-sort" data-pts="180">
+                    <span class="quest-reward">+180 pts</span>
+                    <h3>♻️ Rinse &amp; Flatten Pioneer</h3>
+                    <p>Rinse lunchboxes, remove sealing films, and flatten Tetra Paks before recycling all week.</p>
+                    <button type="button" class="btn btn-outline quest-toggle-btn">Mark as Done (+180 pts)</button>
+                </div>
+                <div class="info-card quest-card" data-quest="q-ebill" data-pts="120">
+                    <span class="quest-reward">+120 pts</span>
+                    <h3>📱 Paperless E-Invoice Streak</h3>
+                    <p>Store 100% of your convenience store receipts in your mobile barcode carrier this week.</p>
+                    <button type="button" class="btn btn-outline quest-toggle-btn">Mark as Done (+120 pts)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Campus & IBPI Apartment Leaderboard -->
+        <section class="leaderboard-section" style="margin-top: 45px;">
+            <div class="arcade-header-bar">
+                <div>
+                    <h2 style="color: var(--primary-dark); margin: 0;">🏆 Campus &amp; IBPI Apartment Leaderboard</h2>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 2px;">New guests start at 0 pts — create a profile or sign in to climb the yearly rankings</p>
+                </div>
+                <div class="stats-toggle-bar" style="margin-top: 0;">
+                    <button type="button" class="toggle-pill active" id="lb-tab-students">🎓 Top Students</button>
+                    <button type="button" class="toggle-pill" id="lb-tab-depts">🏢 Departments &amp; IBPI Apt.</button>
+                </div>
+            </div>
+            <div class="info-card" style="margin-top: 16px; padding: 0; overflow: hidden;">
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr id="lb-thead-row">
+                            <th>Rank</th>
+                            <th>Student / Resident</th>
+                            <th>Affiliation</th>
+                            <th>Yearly Tier</th>
+                            <th style="text-align: right;">Eco-Points</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 6 Eco-Myth Flip Cards (Balanced 3 x 2 Grid) -->
+        <h2 style="margin: 45px 0 15px; color: var(--primary-dark);">Eco-Myth Flip Cards (Click Any Card to Reveal)</h2>
+        <div class="card-grid myth-grid-3x2">
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <span class="pill-tag tag-coral" style="align-self: flex-start;">MYTH #1</span>
+                        <h3>"Paper takeout boxes with food grease can go into paper recycling."</h3>
+                        <p class="flip-hint">Tap to reveal truth →</p>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>❌ False!</h3>
+                        <p>Oil and food residue contaminate paper pulp. Rinse clean containers first, or toss greasy paper boxes into general waste.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <span class="pill-tag tag-emerald" style="align-self: flex-start;">MYTH #2</span>
+                        <h3>"Skipping beef for one meal saves more CO₂ than recycling for a week."</h3>
+                        <p class="flip-hint">Tap to reveal truth →</p>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>✅ True!</h3>
+                        <p>Beef production carries a massive methane and land footprint. Swapping one red-meat meal saves ~2.5 kg CO₂e immediately.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <span class="pill-tag tag-amber" style="align-self: flex-start;">MYTH #3</span>
+                        <h3>"Receipts from campus convenience stores are recyclable paper."</h3>
+                        <p class="flip-hint">Tap to reveal truth →</p>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>❌ False!</h3>
+                        <p>Thermal receipt paper is coated with BPA/BPS chemicals and cannot be recycled with standard paper. Use mobile e-invoices!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <span class="pill-tag tag-cyan" style="align-self: flex-start;">MYTH #4</span>
+                        <h3>"Washing dorm laundry in hot water is needed to get everyday clothes clean."</h3>
+                        <p class="flip-hint">Tap to reveal truth →</p>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>❌ False!</h3>
+                        <p>90% of a washing machine's energy goes into heating water. Cold-water cycles clean just as well and save ~0.55 kg CO₂e per load.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <span class="pill-tag tag-violet" style="align-self: flex-start;">MYTH #5</span>
+                        <h3>"Setting dorm AC to 18°C cools the room faster than setting it to 26°C."</h3>
+                        <p class="flip-hint">Tap to reveal truth →</p>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>❌ False!</h3>
+                        <p>AC compressors run at the exact same speed until reaching target temp. Setting 18°C wastes ~40% more electricity—26°C + fan is optimal.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <span class="pill-tag tag-coral" style="align-self: flex-start;">MYTH #6</span>
+                        <h3>"Phone and laptop chargers draw zero electricity when nothing is plugged in."</h3>
+                        <p class="flip-hint">Tap to reveal truth →</p>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>❌ False!</h3>
+                        <p>Idle power adapters still draw "vampire" standby current 24/7. Switching off power strips when leaving your dorm saves ~0.25 kg CO₂e/day.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Yearly Rank Progression & Printable Mascot Badge Modal -->
+    <div id="rank-info-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="rank-modal-title">
+        <div class="modal-card modal-wide">
+            <div class="modal-header">
+                <h2 id="rank-modal-title">🏅 Yearly Milestone Ranks &amp; Mascot Rewards</h2>
+                <button class="modal-close" data-close-modal="rank-info-modal" aria-label="Close">✕</button>
+            </div>
+            <p class="modal-desc">Designed for a full-year sustainability journey. Unlock cute campus mascot badges as you climb and download them as PNG collectibles!</p>
+
+            <div class="rank-modal-split">
+                <!-- Left: 7-Tier Yearly Progression Table -->
+                <div>
+                    <div id="rank-progress-callout" class="rank-callout-box"></div>
+                    <div id="rank-tier-list" class="rank-tier-list"></div>
+                </div>
+
+                <!-- Right: Interactive Mascot Badge PNG Generator -->
+                <div class="mascot-preview-panel">
+                    <h4>🎨 Collectible Mascot Badge (.PNG)</h4>
+                    <select id="mascot-tier-select" class="mascot-select"></select>
+                    <canvas id="rankBadgeCanvas" width="340" height="430" class="badge-canvas"></canvas>
+                    <button type="button" id="download-mascot-badge-btn" class="btn btn-primary" style="width: 100%; margin-top: 12px;">⬇️ Download Mascot Badge PNG</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Scannable QR Friend Challenge Modal -->
+    <div id="challenge-qr-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="challenge-modal-title">
+        <div class="modal-card" style="max-width: 460px; text-align: center;">
+            <div class="modal-header">
+                <h2 id="challenge-modal-title">📲 Challenge a Friend via QR</h2>
+                <button class="modal-close" data-close-modal="challenge-qr-modal" aria-label="Close">✕</button>
+            </div>
+            <p class="modal-desc">Have a classmate scan this QR code on their phone—or copy your challenge link—to compare scores head-to-head!</p>
+            <div id="challenge-qr-box" class="qr-canvas-wrap" style="margin: 14px auto;"></div>
+            <input type="text" id="challenge-url-input" class="url-copy-input" readonly>
+            <div class="modal-actions" style="justify-content: center; margin-top: 14px;">
+                <button type="button" id="copy-challenge-link-btn" class="btn btn-primary">📋 Copy Challenge Link</button>
+                <button type="button" id="download-challenge-qr-btn" class="btn btn-outline">⬇️ Save QR PNG</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student & IBPI Apartment Eco-Profile Modal (with Live QR Code Sync) -->
+    <div id="profile-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+        <div class="modal-card modal-wide">
+            <div class="modal-header">
+                <h2 id="profile-modal-title">🎓 Student &amp; Apartment Eco-Profile</h2>
+                <button class="modal-close" data-close-modal="profile-modal" aria-label="Close">✕</button>
+            </div>
+            <p class="modal-desc">Personalize your Eco-Receipt, Yearly Rank Mascot Badge, Leaderboard standing, and scannable QR Challenge Card.</p>
+
+            <div class="demo-preset-bar">
+                <span class="preset-label">⚡ Quick Demo Profiles:</span>
+                <button type="button" class="chip-btn chip-violet" id="preset-kevin-btn">Kevin (1143501 · IBPI)</button>
+                <button type="button" class="chip-btn chip-cyan" id="preset-york-btn">York (1143513 · IBPI)</button>
+                <button type="button" class="chip-btn chip-muted" id="preset-guest-btn">Reset to 0-pt Guest</button>
+            </div>
+
+            <div class="profile-modal-grid">
+                <form id="profile-form" class="profile-form">
+                    <div class="form-group">
+                        <label for="prof-name">Nickname / Student Name</label>
+                        <input type="text" id="prof-name" placeholder="e.g., Kevin" maxlength="24" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prof-id">Student ID</label>
+                            <input type="text" id="prof-id" placeholder="e.g., 1143501" maxlength="16">
+                        </div>
+                        <div class="form-group">
+                            <label for="prof-goal">Daily CO₂e Goal (kg)</label>
+                            <input type="number" id="prof-goal" step="0.5" min="1" max="20" value="5.0">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="prof-dept">Campus Affiliation / Dorm</label>
+                        <select id="prof-dept">
+                            <option value="IBPI Apartment">🏠 IBPI Apartment (Kevin &amp; York)</option>
+                            <option value="CSIE">💻 CSIE (Computer Science)</option>
+                            <option value="Management">📊 Management</option>
+                            <option value="Design">🎨 Design</option>
+                            <option value="Electrical Eng.">⚡ Electrical Engineering</option>
+                            <option value="Humanities">📚 Humanities &amp; Social Sciences</option>
+                        </select>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="submit" class="btn btn-primary">💾 Save Profile</button>
+                        <button type="button" id="export-json-btn" class="btn btn-outline">⬇️ Export JSON</button>
+                        <label class="btn btn-outline file-btn">
+                            ⬆️ Import JSON
+                            <input type="file" id="import-json-input" accept=".json" hidden>
+                        </label>
+                    </div>
+                </form>
+
+                <!-- Live Scannable QR Profile & Challenge Sync Box -->
+                <div class="qr-sync-panel">
+                    <span class="qr-badge-tag">📱 Live QR Sync</span>
+                    <h4>Scan to Challenge or Sync</h4>
+                    <div id="profile-qr-box" class="qr-canvas-wrap"></div>
+                    <p id="profile-qr-caption" class="qr-caption">Scan with any phone camera to open your live EcoPulse Challenge Card!</p>
+                    <div class="qr-mode-switch">
+                        <button type="button" class="qr-tab active" data-qr-mode="challenge">⚔️ Challenge QR</button>
+                        <button type="button" class="qr-tab" data-qr-mode="backup">📦 Profile Data QR</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-inner">
+            <p>© 2026 EcoPulse Final Project (v10) | By Kevin (1143501) &amp; York (1143513) · IBPI Apartment</p>
+            <p class="footer-sub">Aligned with UN SDG 12 &amp; SDG 13 · Zero-Backend LocalStorage + Canvas + Taiwan Standard Time Engine</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Calculator | EcoPulse</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">🌱 EcoPulse</a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="">Home</a></li>
+                <li><a href="calculator.html" class="active">Carbon Calculator</a></li>
+                <li><a href="missions.html" class="">Mission Wall</a></li>
+                <li><a href="dashboard.html" class="">Dashboard</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme-toggle-btn" class="icon-btn" title="Toggle Daylight / Eco-Night Theme" aria-label="Toggle theme">🌙</button>
+                <button id="open-profile-btn" class="profile-pill-btn">
+                    <span id="nav-profile-avatar">👤</span>
+                    <span id="nav-profile-name">Guest</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container page-padding">
+        <h1 class="section-title">Daily Carbon Footprint Calculator</h1>
+        <p class="section-subtitle">Check off the sustainable actions you completed today to calculate live CO₂e reduction and project long-term impact</p>
+
+        <div class="calculator-wrapper">
+            <!-- Left: 16 Action Checkboxes Across 3 Semantic Categories -->
+            <div class="calc-options">
+                <div class="calc-quick-bar">
+                    <span class="selected-counter">
+                        Selected: <strong id="selected-count">0</strong> / 16 actions
+                    </span>
+                    <button type="button" id="select-all-btn" class="quick-select-btn">✨ Select All</button>
+                </div>
+
+                <h3 class="cat-heading cat-coral">1. Food &amp; Consumption (SDG 12)</h3>
+                <label class="checkbox-item">
+                    <input type="checkbox" class="carbon-check" data-co2="0.15" data-cat="Food" data-id="cup">
+                    <span>Brought a reusable cup for boba / coffee (-0.15 kg CO₂e)</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" class="carbon-check" data-co2="0.18" data-cat="Food" data-id="bottle">
+                    <span>Refilled reusable water bottle at campus dispenser (-0.18 kg CO₂e)</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" class="carbon-check" data-co2="0.35" data-cat="Food" data-id="utensils">
+                    <span>Used reusable chopsticks, spoon, and lunchbox (-0.35 kg CO₂e)</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" class="carbon-check" data-co2="2.50" data-cat="Food" data-id="veggie">
+                    <span>Chose a vegetarian meal / skipped red meat (-2.50 kg CO₂e)</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" class="carbon-check" data-co2="0.45" data-cat="Food" data-id="zerowaste">
+                    <span>Finished all food / avoided cafeteria plate waste (-0.45 kg CO₂e)</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" class="carbon-check" data-co2="0.20" data-cat="Food" data-id="bag">
+                    <span>Used a reusable shopping tote bag (-0.20 kg CO₂e)</span>
+                </label>
+
+                <h3 class="cat-heading cat-cyan" style="margin-top: 26px;">2. Commute &amp; Energy (SDG 13)</h3>
+                <label class="checkbox-item">
+                    <input type="checkbox" class="carbon-check" data-co2="1.20" data-cat="Commute" data-id="transit">
+                    <span>Walked, rode UBike, or took transit instead of scooter/car (-1.20 kg CO₂e)</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" class="carbon-check" data-co2="0.10" data-cat="Commute" data-id="stairs">
+                    <span>Took the stairs instead of the campus elevator (-0.10 kg CO₂e)</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" class="carbon-check" data-co2="0.80" data-cat="Energy" data-id="ac">
+                    <span>Set dorm/apartment AC to 26°C+ with an electric fan (-0.80 kg CO₂e)</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" class="carbon-check" data-co2="0.40" data-cat="Energy" data-id="lights">
+                    <span>Turned off unused lights and power in dorm/classroom (-0.40 kg CO₂e)</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" class="carbon-check" data-co2="0.25" data-cat="Energy" data-id="unplug">
+                    <span>Unplugged idle chargers and standby electronics (-0.25 kg CO₂e)</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" class="carbon-check" data-co2="0.15" data-cat="Energy" data-id="paperless">
+                    <span>Took digital notes / printed double-sided (-0.15 kg CO₂e)</span>
+                </label>
+
+                <h3 class="cat-heading cat-violet" style="margin-top: 26px;">3. Mindful Lifestyle &amp; Circular Habits</h3>
+                <label class="checkbox-item">
+                    <input type="checkbox" class="carbon-check" data-co2="0.90" data-cat="Lifestyle" data-id="secondhand">
+                    <span>Bought secondhand textbooks/gear or repaired an item (-0.90 kg CO₂e)</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" class="carbon-check" data-co2="0.55" data-cat="Lifestyle" data-id="laundry">
+                    <span>Washed clothes in cold water &amp; air-dried on balcony (-0.55 kg CO₂e)</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" class="carbon-check" data-co2="0.40" data-cat="Lifestyle" data-id="localfood">
+                    <span>Picked local seasonal produce / campus farmers market (-0.40 kg CO₂e)</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" class="carbon-check" data-co2="0.08" data-cat="Lifestyle" data-id="einvoice">
+                    <span>Used mobile barcode carrier for digital e-invoices (-0.08 kg CO₂e)</span>
+                </label>
+
+                <div class="calc-actions">
+                    <button id="save-log-btn" class="btn btn-primary">💾 Save to Today's Log</button>
+                    <button id="reset-btn" class="btn btn-outline">Reset</button>
+                </div>
+            </div>
+
+            <!-- Right: Sticky Sustainability Report + What-If Slider -->
+            <div class="calc-result">
+                <h3>Today's Sustainability Report</h3>
+                <div class="result-box">
+                    <span class="result-label">Total Carbon Reduced</span>
+                    <div class="result-number"><span id="total-co2">0.00</span> <small>kg CO₂e</small></div>
+                </div>
+
+                <div class="result-box result-box-cyan">
+                    <span class="result-label">Equivalent Tree Absorption</span>
+                    <div class="result-number"><span id="tree-count">0.00</span> <small>trees / day</small></div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-header">
+                        <span>Daily Goal Progress (Target: <span id="goal-target-label">5.0</span> kg)</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div id="progress-fill" class="progress-bar-fill"></div>
+                    </div>
+                </div>
+
+                <p id="feedback-msg" class="feedback-text">Select your eco-friendly actions on the left to see your live impact!</p>
+
+                <!-- "What-If" Habit Projection Slider -->
+                <div class="whatif-box">
+                    <div class="whatif-header">
+                        <span>🔮 "What-If" Habit Projection</span>
+                        <strong id="whatif-days-label">126 days (1 Semester)</strong>
+                    </div>
+                    <input type="range" id="whatif-slider" min="7" max="1460" step="1" value="126" class="whatif-slider">
+                    <div class="whatif-presets">
+                        <button type="button" class="preset-mini" data-days="7">1 Wk</button>
+                        <button type="button" class="preset-mini active" data-days="126">Semester</button>
+                        <button type="button" class="preset-mini" data-days="365">1 Year</button>
+                        <button type="button" class="preset-mini" data-days="1460">4-Yr Degree</button>
+                    </div>
+                    <div class="whatif-output">
+                        <div>
+                            <small>Projected CO₂e Saved</small>
+                            <strong id="whatif-co2">0.0 kg</strong>
+                        </div>
+                        <div>
+                            <small>Mature Tree-Years</small>
+                            <strong id="whatif-trees">0.0 trees</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Student & IBPI Apartment Eco-Profile Modal (with Live QR Code Sync) -->
+    <div id="profile-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+        <div class="modal-card modal-wide">
+            <div class="modal-header">
+                <h2 id="profile-modal-title">🎓 Student &amp; Apartment Eco-Profile</h2>
+                <button class="modal-close" data-close-modal="profile-modal" aria-label="Close">✕</button>
+            </div>
+            <p class="modal-desc">Personalize your Eco-Receipt, Yearly Rank Mascot Badge, Leaderboard standing, and scannable QR Challenge Card.</p>
+
+            <div class="demo-preset-bar">
+                <span class="preset-label">⚡ Quick Demo Profiles:</span>
+                <button type="button" class="chip-btn chip-violet" id="preset-kevin-btn">Kevin (1143501 · IBPI)</button>
+                <button type="button" class="chip-btn chip-cyan" id="preset-york-btn">York (1143513 · IBPI)</button>
+                <button type="button" class="chip-btn chip-muted" id="preset-guest-btn">Reset to 0-pt Guest</button>
+            </div>
+
+            <div class="profile-modal-grid">
+                <form id="profile-form" class="profile-form">
+                    <div class="form-group">
+                        <label for="prof-name">Nickname / Student Name</label>
+                        <input type="text" id="prof-name" placeholder="e.g., Kevin" maxlength="24" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prof-id">Student ID</label>
+                            <input type="text" id="prof-id" placeholder="e.g., 1143501" maxlength="16">
+                        </div>
+                        <div class="form-group">
+                            <label for="prof-goal">Daily CO₂e Goal (kg)</label>
+                            <input type="number" id="prof-goal" step="0.5" min="1" max="20" value="5.0">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="prof-dept">Campus Affiliation / Dorm</label>
+                        <select id="prof-dept">
+                            <option value="IBPI Apartment">🏠 IBPI Apartment (Kevin &amp; York)</option>
+                            <option value="CSIE">💻 CSIE (Computer Science)</option>
+                            <option value="Management">📊 Management</option>
+                            <option value="Design">🎨 Design</option>
+                            <option value="Electrical Eng.">⚡ Electrical Engineering</option>
+                            <option value="Humanities">📚 Humanities &amp; Social Sciences</option>
+                        </select>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="submit" class="btn btn-primary">💾 Save Profile</button>
+                        <button type="button" id="export-json-btn" class="btn btn-outline">⬇️ Export JSON</button>
+                        <label class="btn btn-outline file-btn">
+                            ⬆️ Import JSON
+                            <input type="file" id="import-json-input" accept=".json" hidden>
+                        </label>
+                    </div>
+                </form>
+
+                <!-- Live Scannable QR Profile & Challenge Sync Box -->
+                <div class="qr-sync-panel">
+                    <span class="qr-badge-tag">📱 Live QR Sync</span>
+                    <h4>Scan to Challenge or Sync</h4>
+                    <div id="profile-qr-box" class="qr-canvas-wrap"></div>
+                    <p id="profile-qr-caption" class="qr-caption">Scan with any phone camera to open your live EcoPulse Challenge Card!</p>
+                    <div class="qr-mode-switch">
+                        <button type="button" class="qr-tab active" data-qr-mode="challenge">⚔️ Challenge QR</button>
+                        <button type="button" class="qr-tab" data-qr-mode="backup">📦 Profile Data QR</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-inner">
+            <p>© 2026 EcoPulse Final Project (v10) | By Kevin (1143501) &amp; York (1143513) · IBPI Apartment</p>
+            <p class="footer-sub">Aligned with UN SDG 12 &amp; SDG 13 · Zero-Backend LocalStorage + Canvas + Taiwan Standard Time Engine</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

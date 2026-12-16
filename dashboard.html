@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard | EcoPulse</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">🌱 EcoPulse</a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="">Home</a></li>
+                <li><a href="calculator.html" class="">Carbon Calculator</a></li>
+                <li><a href="missions.html" class="">Mission Wall</a></li>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme-toggle-btn" class="icon-btn" title="Toggle Daylight / Eco-Night Theme" aria-label="Toggle theme">🌙</button>
+                <button id="open-profile-btn" class="profile-pill-btn">
+                    <span id="nav-profile-avatar">👤</span>
+                    <span id="nav-profile-name">Guest</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container page-padding">
+        <div class="dashboard-top-bar">
+            <div>
+                <h1 class="section-title" style="text-align: left; margin-bottom: 4px;">Personal Sustainability Dashboard</h1>
+                <p class="section-subtitle" style="text-align: left; margin-bottom: 0;">Track your 7-day or 30-day carbon reduction trends, personalized coaching, and shareable achievement receipt</p>
+            </div>
+            <div class="stats-toggle-bar" style="margin-top: 0;">
+                <button type="button" class="toggle-pill active" id="range-7d-btn">📅 7-Day View</button>
+                <button type="button" class="toggle-pill" id="range-30d-btn">🗓️ 30-Day Monthly Report</button>
+            </div>
+        </div>
+
+        <!-- 4-Card KPI Strip -->
+        <div class="kpi-grid">
+            <div class="stat-card accent-emerald">
+                <span class="kpi-label">Period Carbon Offset</span>
+                <h3 id="kpi-period-co2">0.00 kg</h3>
+            </div>
+            <div class="stat-card accent-cyan">
+                <span class="kpi-label">Daily Average</span>
+                <h3 id="kpi-daily-avg">0.00 kg</h3>
+            </div>
+            <div class="stat-card accent-amber">
+                <span class="kpi-label">Active Habit Streak</span>
+                <h3 id="kpi-streak">0 days</h3>
+            </div>
+            <div class="stat-card accent-violet">
+                <span class="kpi-label">Tree-Day Equivalents</span>
+                <h3 id="kpi-trees">0.0 trees</h3>
+            </div>
+        </div>
+
+        <div class="calculator-wrapper" style="margin-top: 26px;">
+            <!-- Left: Chart.js Visualizations + Personalized Reduction Coach -->
+            <div class="dashboard-charts-col">
+                <div class="info-card">
+                    <h3 id="trend-chart-title">7-Day Carbon Reduction Trend (kg CO₂e)</h3>
+                    <div class="chart-box">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <h3>Impact Breakdown by Category</h3>
+                    <div class="chart-box">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+                <div class="info-card border-emerald">
+                    <h3>💡 Smart Habit Analysis</h3>
+                    <p id="smart-coach-tip" style="color: var(--text-dark); margin-top: 8px;">Log your daily habits in the Carbon Calculator to unlock personalized category insights!</p>
+                </div>
+            </div>
+
+            <!-- Right: HTML5 Canvas Shareable Eco-Receipt -->
+            <div class="info-card receipt-card">
+                <h3>Shareable Eco-Receipt</h3>
+                <p class="receipt-subtitle">
+                    Synced with your Student / IBPI Apartment profile &amp; yearly rank
+                </p>
+                <canvas id="receiptCanvas" width="340" height="470"></canvas>
+                <div class="receipt-actions">
+                    <button id="download-receipt-btn" class="btn btn-primary">⬇️ Download PNG Receipt</button>
+                    <button id="share-receipt-btn" class="btn btn-cyan">📤 Share Card</button>
+                    <button id="seed-demo-btn" class="btn btn-outline">Load 7-Day Demo</button>
+                    <button id="seed-30d-btn" class="btn btn-outline">Load 30-Day Demo</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Student & IBPI Apartment Eco-Profile Modal (with Live QR Code Sync) -->
+    <div id="profile-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+        <div class="modal-card modal-wide">
+            <div class="modal-header">
+                <h2 id="profile-modal-title">🎓 Student &amp; Apartment Eco-Profile</h2>
+                <button class="modal-close" data-close-modal="profile-modal" aria-label="Close">✕</button>
+            </div>
+            <p class="modal-desc">Personalize your Eco-Receipt, Yearly Rank Mascot Badge, Leaderboard standing, and scannable QR Challenge Card.</p>
+
+            <div class="demo-preset-bar">
+                <span class="preset-label">⚡ Quick Demo Profiles:</span>
+                <button type="button" class="chip-btn chip-violet" id="preset-kevin-btn">Kevin (1143501 · IBPI)</button>
+                <button type="button" class="chip-btn chip-cyan" id="preset-york-btn">York (1143513 · IBPI)</button>
+                <button type="button" class="chip-btn chip-muted" id="preset-guest-btn">Reset to 0-pt Guest</button>
+            </div>
+
+            <div class="profile-modal-grid">
+                <form id="profile-form" class="profile-form">
+                    <div class="form-group">
+                        <label for="prof-name">Nickname / Student Name</label>
+                        <input type="text" id="prof-name" placeholder="e.g., Kevin" maxlength="24" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prof-id">Student ID</label>
+                            <input type="text" id="prof-id" placeholder="e.g., 1143501" maxlength="16">
+                        </div>
+                        <div class="form-group">
+                            <label for="prof-goal">Daily CO₂e Goal (kg)</label>
+                            <input type="number" id="prof-goal" step="0.5" min="1" max="20" value="5.0">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="prof-dept">Campus Affiliation / Dorm</label>
+                        <select id="prof-dept">
+                            <option value="IBPI Apartment">🏠 IBPI Apartment (Kevin &amp; York)</option>
+                            <option value="CSIE">💻 CSIE (Computer Science)</option>
+                            <option value="Management">📊 Management</option>
+                            <option value="Design">🎨 Design</option>
+                            <option value="Electrical Eng.">⚡ Electrical Engineering</option>
+                            <option value="Humanities">📚 Humanities &amp; Social Sciences</option>
+                        </select>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="submit" class="btn btn-primary">💾 Save Profile</button>
+                        <button type="button" id="export-json-btn" class="btn btn-outline">⬇️ Export JSON</button>
+                        <label class="btn btn-outline file-btn">
+                            ⬆️ Import JSON
+                            <input type="file" id="import-json-input" accept=".json" hidden>
+                        </label>
+                    </div>
+                </form>
+
+                <!-- Live Scannable QR Profile & Challenge Sync Box -->
+                <div class="qr-sync-panel">
+                    <span class="qr-badge-tag">📱 Live QR Sync</span>
+                    <h4>Scan to Challenge or Sync</h4>
+                    <div id="profile-qr-box" class="qr-canvas-wrap"></div>
+                    <p id="profile-qr-caption" class="qr-caption">Scan with any phone camera to open your live EcoPulse Challenge Card!</p>
+                    <div class="qr-mode-switch">
+                        <button type="button" class="qr-tab active" data-qr-mode="challenge">⚔️ Challenge QR</button>
+                        <button type="button" class="qr-tab" data-qr-mode="backup">📦 Profile Data QR</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-inner">
+            <p>© 2026 EcoPulse Final Project (v10) | By Kevin (1143501) &amp; York (1143513) · IBPI Apartment</p>
+            <p class="footer-sub">Aligned with UN SDG 12 &amp; SDG 13 · Zero-Backend LocalStorage + Canvas + Taiwan Standard Time Engine</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
